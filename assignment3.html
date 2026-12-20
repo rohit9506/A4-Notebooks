@@ -1,50 +1,96 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Buy Now</title>
 
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap');
+
+    /* =========================
+       Theme: stationery desk
+       black hardcover | pen blue | highlighter yellow
+    ========================= */
+    :root {
+      --cover: #17181c;
+      --pen: #2540a8;
+      --pen-dark: #1a2e7c;
+      --margin: #d9534f;
+      --hl: #ffe45e;
+      --text: #1b1c20;
+      --text-soft: #4b4e57;
+      --edge: #e2e2dc;
+      --shadow: 0 8px 20px rgba(23, 24, 28, 0.14);
+      --head: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+      --body: 'Public Sans', 'Segoe UI', Tahoma, sans-serif;
+    }
+
     /* =========================
        Global
     ========================= */
     * {
       box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-family: var(--body);
     }
 
     body {
       margin: 0;
       padding: 0;
-      background-image: url("C:/Users/rohit/OneDrive/Documents/WD codes/Mini Project/Images used/bg image.png");
-      background-repeat: no-repeat;
-      background-size: cover;
-      background-position: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: var(--text);
+      line-height: 1.6;
+
+      /* Soft cool-grey backdrop with a very faint dot grid */
+      background-color: #eceff4;
+      background-image:
+        radial-gradient(circle, #c3cad8 1px, transparent 1.4px),
+        linear-gradient(180deg, #f6f8fb 0%, #e8ecf2 100%);
+      background-size: 26px 26px, 100% 100%;
+      background-attachment: fixed;
+    }
+
+    main {
+      flex: 1;
     }
 
     /* =========================
        Navigation (MATCHED WITH HOME)
     ========================= */
     .Links {
+      position: sticky;
+      top: 0;
+      z-index: 100;
       text-align: center;
-      background-color: #D18B5A;
-      padding: 14px 0;
+      padding: 12px 10px;
+      background-color: var(--cover);
+      border-bottom: 4px solid var(--hl);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     }
 
     .Links a {
-      margin: 0 14px;
-      text-decoration: none;
-      color: #000;
+      display: inline-block;
+      margin: 0 4px;
+      padding: 8px 20px;
+      font-family: var(--head);
       font-size: 16px;
       font-weight: 600;
-      transition: color 0.3s ease;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      color: #fff;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .Links a:hover {
-      color: #E8F041;
+      background-color: var(--hl);
+      color: var(--cover);
     }
 
     /* =========================
-       Heading
+       Heading (kept from your original CSS)
     ========================= */
     .head1 {
       text-align: center;
@@ -52,20 +98,41 @@
     }
 
     .color {
-      color: #1F4E79;
+      color: var(--cover);
     }
 
     /* =========================
        Product Card
+       Image on the left, details on the right
     ========================= */
     .product-card {
-      max-width: 420px;
-      margin: 50px auto;
+      position: relative;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 44px;
+      align-items: center;
+      width: calc(100% - 32px);
+      max-width: 840px;
+      margin: 90px auto 80px;
+      padding: 54px 48px 48px;
       background-color: #ffffff;
-      padding: 35px 30px;
-      border-radius: 22px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.2);
-      text-align: center;
+      border: 1px solid var(--edge);
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Strip of yellow tape holding the card to the page */
+    .product-card::before {
+      content: "";
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      width: 96px;
+      height: 28px;
+      margin-left: -48px;
+      background: rgba(255, 228, 94, 0.82);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+      transform: rotate(-3deg);
     }
 
     /* =========================
@@ -73,16 +140,18 @@
     ========================= */
     .image-box {
       position: relative;
-      width: 220px;
-      height: 220px;
-      margin: 0 auto 25px;
-      border-radius: 18px;
+      width: 280px;
+      height: 280px;
+      max-width: 100%;
+      margin: 0;
+      border-radius: 4px;
       overflow: hidden;
       background-color: #ffffff;
-      box-shadow: 0 14px 32px rgba(0,0,0,0.25);
+      box-shadow: 0 6px 16px rgba(23, 24, 28, 0.2);
     }
 
     .image-box img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -92,20 +161,22 @@
     .hover-details {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(0,0,0,0.8),
-        rgba(0,0,0,0.25)
-      );
-      color: #ffffff;
       display: flex;
       align-items: flex-end;
-      padding: 15px;
+      padding: 20px;
+      background: linear-gradient(
+        to top,
+        rgba(23, 24, 28, 0.92),
+        rgba(23, 24, 28, 0.3)
+      );
+      border-bottom: 5px solid var(--hl);
+      color: #ffffff;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.55;
+      text-align: left;
       opacity: 0;
       transform: translateY(15px);
-      transition: all 0.35s ease;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
     .image-box:hover img {
@@ -118,120 +189,250 @@
     }
 
     /* =========================
-       Text
+       Product details
     ========================= */
-    .title {
-      font-size: 28px;
-      color: #1F4E79;
-      margin-bottom: 8px;
-      font-weight: normal;
+    .product-info {
+      text-align: left;
     }
 
+    .title {
+      display: inline-block;
+      margin: 0 0 16px -12px;
+      padding: 0 12px;
+      font-family: var(--head);
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      line-height: 1.2;
+      color: var(--cover);
+      background: linear-gradient(
+        transparent 58%,
+        var(--hl) 58%,
+        var(--hl) 90%,
+        transparent 90%
+      );
+    }
+
+    /* Price shown like a shop price tag */
     .price {
-      font-size: 18px;
-      font-weight: bold;
-      color: #6A5ACD;
-      margin-bottom: 28px;
+      width: fit-content;
+      margin: 0 0 22px;
+      padding: 6px 22px;
+      background: var(--cover);
+      color: var(--hl);
+      font-family: var(--head);
+      font-size: 22px;
+      font-weight: 800;
+      border-radius: 4px;
+    }
+
+    /* Feature chips, taken from the hover text */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 30px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .features li {
+      padding: 8px 16px;
+      background: #ffffff;
+      border: 1px solid var(--edge);
+      border-left: 4px solid var(--margin);
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(23, 24, 28, 0.08);
+      color: var(--cover);
+      font-family: var(--head);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .suited {
+      margin: 0 0 28px;
+      color: var(--text-soft);
+      font-size: 16px;
     }
 
     /* =========================
-       Button
+       Buttons
     ========================= */
-    .But1 {
-      display: inline-block;
-      padding: 12px 42px;
-      background: linear-gradient(135deg, #9acd32, #6b8e23);
-      color: black;
-      font-size: 16px;
-      font-weight: 600;
-      border-radius: 25px;
-      border: none;
-      cursor: pointer;
-      transition: all 0.3s ease;
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
     }
 
-    .But1:hover {
-      color: white;
-      transform: translateY(-3px);
-      box-shadow: 0 10px 22px rgba(0,0,0,0.3);
+    .But1,
+    .But2 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 170px;
+      padding: 14px 34px;
+      font-family: var(--head);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-decoration: none;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+                  background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .But1 {
+      background: var(--pen);
+      color: #ffffff;
+      box-shadow: 0 5px 0 var(--pen-dark);
+    }
+
+    .But2 {
+      background: var(--cover);
+      color: #ffffff;
+      box-shadow: 0 5px 0 var(--hl);
+    }
+
+    .But1:hover,
+    .But2:hover {
+      background: var(--hl);
+      color: var(--cover);
+      transform: translateY(2px);
+      box-shadow: 0 3px 0 var(--cover);
+    }
+
+    .But1:active,
+    .But2:active {
+      transform: translateY(5px);
+      box-shadow: 0 0 0 var(--cover);
     }
 
     /* =========================
        Footer (MATCHED WITH HOME)
     ========================= */
     footer {
+      margin-top: auto;
+      padding: 18px 0;
       text-align: center;
-      background-color: #D18B5A;
-      padding: 12px 0;
-      margin-top: 40px;
+      background-color: var(--cover);
+      border-top: 4px solid var(--hl);
       font-size: 14px;
       font-weight: 500;
-      color: #0D0D0D;
+      color: #e9e9e9;
     }
-	/* =========================
-   Page Background Image
-========================= */
-body {
-  margin: 0;
-  padding: 0;
-  font-family: 'Segoe UI', Tahoma, sans-serif;
 
-  /* Apply the generated background image */
-  background-image: url("Images/background imag.png"); /* <-- update path */
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-}
-/* Header & Footer clean look */
-.Links,
-footer {
-  background-color: rgba(209, 139, 90, 0.95); /* soft brown */
-  backdrop-filter: blur(2px);
-}
-/* Content containers */
-.product-card,
-.about-container,
-figure,
-.notebook-card {
-  background-color: rgba(255, 255, 255, 0.92);
-}
+    /* =========================
+       Content containers
+    ========================= */
+    .product-card,
+    .about-container,
+    figure,
+    .notebook-card {
+      background-color: #ffffff;
+    }
 
+    /* =========================
+       Accessibility & responsive
+    ========================= */
+    a:focus-visible {
+      outline: 3px solid var(--pen);
+      outline-offset: 3px;
+    }
 
+    @media (max-width: 760px) {
+      .Links a {
+        padding: 7px 12px;
+        font-size: 15px;
+      }
 
+      .product-card {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        margin: 64px auto 50px;
+        padding: 46px 22px 36px;
+        text-align: center;
+      }
+
+      .image-box {
+        margin: 0 auto;
+        width: 260px;
+        height: 260px;
+      }
+
+      .product-info {
+        text-align: center;
+      }
+
+      .title {
+        margin-left: 0;
+      }
+
+      .price {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .features,
+      .buttons {
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 
 <body>
 
   <!-- Navigation -->
-  <div class="Links">
+  <nav class="Links">
     <a href="index.html">Home</a>
     <a href="aboutus.html">About Us</a>
     <a href="support.html">Support</a>
     <a href="contact.html">Contact</a>
-  </div>
+  </nav>
 
+  <main>
 
-  <!-- Product Card -->
-  <div class="product-card">
+    <!-- Product Card -->
+    <article class="product-card">
 
-    <div class="image-box">
-      <img src="Images/3book.jpg" alt="A4 Notebook">
+      <div class="image-box">
+        <img src="Images/3book.jpg" alt="A4 Notebook">
 
-      <div class="hover-details">
-        High-quality A4 notebook with smooth pages, durable binding,
-        and elegant design suitable for students and professionals.
+        <div class="hover-details">
+          High-quality A4 notebook with smooth pages, durable binding,
+          and elegant design suitable for students and professionals.
+        </div>
       </div>
-    </div>
 
-    <div class="title">A4 Notebook</div>
-    <div class="price">₹50</div>
+      <div class="product-info">
+        <h1 class="title">A4 Notebook</h1>
+        <div class="price">₹50</div>
 
-    <a href="Buynow.html">
-      <button class="But1">Buy Now</button>
-    </a>
-  </div>
+        <ul class="features">
+          <li>Smooth pages</li>
+          <li>Durable binding</li>
+          <li>Elegant design</li>
+        </ul>
+
+        <p class="suited">Suitable for students and professionals.</p>
+
+        <div class="buttons">
+          <a href="Buynow.html" class="But1">Buy Now</a>
+          <a href="index.html" class="But2">Back to Notebooks</a>
+        </div>
+      </div>
+
+    </article>
+
+  </main>
 
   <!-- Footer -->
   <footer>
