@@ -1,169 +1,223 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Payment</title>
 
+  <!-- Shared theme (same file as the home page) -->
+  <link rel="stylesheet" href="assignment.css">
+
   <style>
-    /* =========================
-       Global
-    ========================= */
-    * {
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      background: #f5f7fa;
-    }
-
-    /* =========================
-       REFERENCE HEADER (SAME AS HOME)
-    ========================= */
-    .Links {
-      text-align: center;
-      background-color: #D18B5A;
-      padding: 14px 0;
-    }
-
-    .Links a {
-      margin: 0 14px;
-      text-decoration: none;
-      color: #000;
-      font-size: 16px;
-      font-weight: 600;
-      transition: color 0.3s ease;
-    }
-
-    .Links a:hover {
-      color: #E8F041;
-    }
-
-    /* =========================
-       Payment Layout
-    ========================= */
+    /* ==================================================
+       Payment page (uses the variables from assignment.css)
+    ================================================== */
     .page {
+      flex: 1;
       display: flex;
       justify-content: center;
-      align-items: center;
-      min-height: calc(100vh - 120px);
+      align-items: flex-start;
+      padding: 64px 16px 56px;
     }
 
     .box {
+      --tilt: -0.8deg;
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      padding: 34px 28px 28px;
       background: #ffffff;
-      padding: 30px;
-      width: 360px;
-      border-radius: 14px;
-      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      border: 1px solid var(--edge);
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+      transform: rotate(var(--tilt));
       text-align: center;
     }
 
-    /* =========================
-       Inputs
-    ========================= */
-    .box input {
-      width: 100%;
-      padding: 12px;
-      margin-top: 12px;
-      font-size: 15px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
+    /* Yellow tape, same as the notebook cards */
+    .box::before {
+      content: "";
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      width: 84px;
+      height: 26px;
+      margin-left: -42px;
+      background: rgba(255, 228, 94, 0.82);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+      transform: rotate(-3deg);
     }
 
-    /* =========================
-       Buttons
-    ========================= */
+    .box h2 {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 0 10px;
+      font-family: var(--head);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--cover);
+      background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 90%, transparent 90%);
+    }
+
+    /* Amount line */
+    .amount-line {
+      margin: 0 0 22px;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+
+    .amount-line span {
+      font-family: var(--head);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--cover);
+    }
+
+    /* ---------- Method buttons ---------- */
+    .method-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
     .box button {
       width: 100%;
-      padding: 12px;
-      margin-top: 12px;
-      font-size: 15px;
-      border-radius: 6px;
+      padding: 13px 12px;
+      font-family: var(--head);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
       border: none;
+      border-radius: 8px;
       cursor: pointer;
-      font-weight: 600;
-      transition: all 0.3s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+                  background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* UPI & Card buttons (BLUE) */
     .method-btn {
-      background: linear-gradient(135deg, #1F4E79, #163a59);
-      color: #ffffff;
+      background: var(--pen);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--pen-dark);
     }
 
     .method-btn:hover {
-      background: linear-gradient(135deg, #163a59, #0f2a42);
+      background: var(--hl);
+      color: var(--cover);
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--cover);
     }
 
-    /* Final Pay button (GREEN) */
-    .pay-btn {
-      background: linear-gradient(135deg, #9acd32, #6b8e23);
-      color: #000;
+    .method-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 0 0 var(--cover);
     }
 
-    .pay-btn:hover {
-      color: #ffffff;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(0,0,0,0.25);
-    }
-
+    /* ---------- Pay forms ---------- */
     #upiBox,
     #cardBox {
       display: none;
-      margin-top: 10px;
+      margin-top: 22px;
+      padding: 20px 18px 18px;
+      text-align: left;
+      background: #fbfbf8;
+      border: 1px dashed #8d97ad;
+      border-radius: 6px;
     }
 
-    #result {
-      margin-top: 15px;
-      font-weight: bold;
-    }
-
-    /* =========================
-       REFERENCE FOOTER (SAME AS HOME)
-    ========================= */
-    footer {
-      text-align: center;
-      background-color: #D18B5A;
-      padding: 12px 0;
+    .box label {
+      display: block;
+      margin: 12px 0 5px;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
+      color: var(--text-soft);
     }
-	
-/* =========================
-   Page Background Image
-========================= */
-body {
-  margin: 0;
-  padding: 0;
-  font-family: 'Segoe UI', Tahoma, sans-serif;
 
-  /* Apply the generated background image */
-  background-image: url("Images/background imag.png"); /* <-- update path */
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-}
-/* Header & Footer clean look */
-.Links,
-footer {
-  background-color: rgba(209, 139, 90, 0.95); /* soft brown */
-  backdrop-filter: blur(2px);
-}
-/* Content containers */
-.product-card,
-.about-container,
-figure,
-.notebook-card {
-  background-color: rgba(255, 255, 255, 0.92);
-}
+    .box label:first-child {
+      margin-top: 0;
+    }
 
+    .box input {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: var(--body);
+      font-size: 16px;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid #b9bfcc;
+      border-radius: 6px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .box input::placeholder {
+      color: #9a9ea8;
+    }
+
+    .box input:focus {
+      outline: none;
+      border-color: var(--pen);
+      box-shadow: 0 0 0 3px rgba(37, 64, 168, 0.2);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .pay-btn {
+      margin-top: 18px;
+      background: var(--cover);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--hl), 0 10px 18px rgba(23, 24, 28, 0.2);
+    }
+
+    .pay-btn:hover {
+      background: var(--hl);
+      color: var(--cover);
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--cover);
+    }
+
+    .pay-btn:active {
+      transform: translateY(5px);
+      box-shadow: 0 0 0 var(--cover);
+    }
+
+    .box button:focus-visible {
+      outline: 3px solid var(--pen);
+      outline-offset: 3px;
+    }
+
+    /* ---------- Result message ---------- */
+    #result {
+      margin: 18px 0 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    #result:empty {
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .page { padding-top: 48px; }
+      .box { padding: 30px 18px 22px; }
+      .field-row { grid-template-columns: 1fr; gap: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .box { transform: none; }
+    }
   </style>
 </head>
 
 <body>
 
-  <!-- Header -->
+  <!-- Navigation (REFERENCE HEADER – DO NOT CHANGE) -->
   <div class="Links">
     <a href="index.html">Home</a>
     <a href="aboutus.html">About Us</a>
@@ -172,31 +226,45 @@ figure,
   </div>
 
   <!-- Payment Box -->
-  <div class="page">
+  <main class="page">
     <div class="box">
       <h2>Payment</h2>
-      <p>Total Amount: ₹<span id="amount"></span></p>
+      <p class="amount-line">Total Amount: ₹<span id="amount"></span></p>
 
-      <button class="method-btn" onclick="showUPI()">Pay via UPI</button>
-      <button class="method-btn" onclick="showCard()">Pay via Card</button>
+      <div class="method-row">
+        <button class="method-btn" onclick="showUPI()">Pay via UPI</button>
+        <button class="method-btn" onclick="showCard()">Pay via Card</button>
+      </div>
 
       <div id="upiBox">
+        <label for="upiId">UPI ID</label>
         <input type="text" id="upiId" placeholder="example@upi">
         <button class="pay-btn" onclick="payUPI()">Pay</button>
       </div>
 
       <div id="cardBox">
+        <label for="cardNo">Card number</label>
         <input type="text" id="cardNo" placeholder="Card Number">
-        <input type="text" id="expiry" placeholder="MM/YY">
-        <input type="password" id="cvv" placeholder="CVV">
+
+        <div class="field-row">
+          <div>
+            <label for="expiry">Expiry</label>
+            <input type="text" id="expiry" placeholder="MM/YY">
+          </div>
+          <div>
+            <label for="cvv">CVV</label>
+            <input type="password" id="cvv" placeholder="CVV">
+          </div>
+        </div>
+
         <button class="pay-btn" onclick="payCard()">Pay</button>
       </div>
 
       <p id="result"></p>
     </div>
-  </div>
+  </main>
 
-  <!-- Footer -->
+  <!-- Footer (REFERENCE FOOTER – DO NOT CHANGE) -->
   <footer>
     &copy; 2025 Notebooks Store
   </footer>
