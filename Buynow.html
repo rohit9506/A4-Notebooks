@@ -1,137 +1,306 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Checkout</title>
 
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap');
+
+    /* =========================
+       Theme: stationery desk
+       black hardcover | pen blue | highlighter yellow
+    ========================= */
+    :root {
+      --cover: #17181c;
+      --pen: #2540a8;
+      --pen-dark: #1a2e7c;
+      --margin: #d9534f;
+      --hl: #ffe45e;
+      --text: #1b1c20;
+      --text-soft: #4b4e57;
+      --edge: #e2e2dc;
+      --shadow: 0 8px 20px rgba(23, 24, 28, 0.14);
+      --head: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+      --body: 'Public Sans', 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    /* =========================
+       Global
+    ========================= */
     * {
       box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-family: var(--body);
     }
 
     body {
       margin: 0;
       padding: 0;
-      background-color: #f5f7fa;
-      background-image: url("Images/background imag.png");
-      background-repeat: no-repeat;
-      background-size: cover;
-      background-position: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: var(--text);
+      line-height: 1.6;
+
+      /* Soft cool-grey backdrop with a very faint dot grid */
+      background-color: #eceff4;
+      background-image:
+        radial-gradient(circle, #c3cad8 1px, transparent 1.4px),
+        linear-gradient(180deg, #f6f8fb 0%, #e8ecf2 100%);
+      background-size: 26px 26px, 100% 100%;
       background-attachment: fixed;
     }
 
+    /* =========================
+       Navigation
+    ========================= */
     .Links {
+      position: sticky;
+      top: 0;
+      z-index: 100;
       text-align: center;
-      background-color: rgba(209, 139, 90, 0.95);
-      padding: 14px 0;
+      padding: 12px 10px;
+      background-color: var(--cover);
+      border-bottom: 4px solid var(--hl);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     }
 
     .Links a {
-      margin: 0 14px;
-      text-decoration: none;
-      color: #000;
+      display: inline-block;
+      margin: 0 4px;
+      padding: 8px 20px;
+      font-family: var(--head);
       font-size: 16px;
       font-weight: 600;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      color: #fff;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .Links a:hover {
-      color: #E8F041;
+      background-color: var(--hl);
+      color: var(--cover);
     }
 
+    /* =========================
+       Header
+    ========================= */
     .header {
       text-align: center;
-      margin: 30px 0;
+      margin: 52px 16px 0;
     }
 
+    /* Title with a highlighter stroke behind it */
     .color {
-      color: #1F4E79;
-      font-size: 36px;
+      display: inline-block;
+      margin: 0;
+      padding: 0 12px;
+      font-family: var(--head);
+      font-size: clamp(32px, 6vw, 50px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      color: var(--cover);
+      background: linear-gradient(
+        transparent 58%,
+        var(--hl) 58%,
+        var(--hl) 90%,
+        transparent 90%
+      );
     }
 
+    /* =========================
+       Invoice table
+    ========================= */
     .tab1 {
-      display: flex;
-      justify-content: center;
-      margin: 40px 0;
+      position: relative;
+      width: 560px;
+      max-width: calc(100% - 32px);
+      margin: 64px auto 40px;
+    }
+
+    /* Strip of yellow tape holding the invoice to the page */
+    .tab1::before {
+      content: "";
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      z-index: 1;
+      width: 96px;
+      height: 28px;
+      margin-left: -48px;
+      background: rgba(255, 228, 94, 0.82);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+      transform: rotate(-3deg);
     }
 
     table {
+      width: 100%;
       border-collapse: collapse;
-      width: 500px;
-      background-color: rgba(255,255,255,0.95);
-      border-radius: 16px;
+      background-color: #ffffff;
+      border: 1px solid var(--edge);
+      border-radius: 6px;
       overflow: hidden;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.2);
+      box-shadow: var(--shadow);
     }
 
     caption {
-      padding: 15px;
-      font-size: 26px;
-      color: #1F4E79;
+      padding: 30px 15px 20px;
+      background-color: #ffffff;
+      border: 1px solid var(--edge);
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      font-family: var(--head);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--cover);
     }
 
     th {
-      background-color: #999999;
-      padding: 12px;
+      padding: 14px 12px;
+      background-color: var(--cover);
+      border-bottom: 4px solid var(--hl);
+      color: #ffffff;
+      font-family: var(--head);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
     }
 
     td {
+      padding: 14px 12px;
       text-align: center;
-      padding: 12px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      border-bottom: 1px dashed #d3d8e2;
     }
 
     tr:nth-child(even) td {
-      background-color: #f2f2f2;
+      background-color: #f4f6fa;
     }
 
+    /* Total row */
     .new1 {
-      background-color: #37CC44;
-      font-weight: 600;
+      background-color: var(--hl) !important;
+      font-family: var(--head);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--cover);
     }
 
+    #sum {
+      background-color: var(--hl) !important;
+      font-family: var(--head);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--cover);
+      border-bottom: none;
+    }
+
+    /* =========================
+       Buttons
+    ========================= */
     button {
       padding: 12px 25px;
+      font-family: var(--head);
       font-size: 16px;
-      background-color: #1F4E79;
-      color: white;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: var(--pen);
       border: none;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
     }
 
-    footer {
+    /* Pay Now Button Container */
+    .pay-container {
       text-align: center;
-      background-color: rgba(209, 139, 90, 0.95);
-      padding: 12px 0;
+      margin-bottom: 70px;
+    }
+
+    /* Pay Now Button */
+    .pay-container button {
+      min-width: 220px;
+      padding: 16px 44px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #ffffff;
+      background: var(--pen);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--pen-dark);
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+                  background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Hover Effect */
+    .pay-container button:hover {
+      background: var(--hl);
+      color: var(--cover);
+      transform: translateY(2px);
+      box-shadow: 0 3px 0 var(--cover);
+    }
+
+    .pay-container button:active {
+      transform: translateY(5px);
+      box-shadow: 0 0 0 var(--cover);
+    }
+
+    /* =========================
+       Footer
+    ========================= */
+    footer {
+      margin-top: auto;
+      padding: 18px 0;
+      text-align: center;
+      background-color: var(--cover);
+      border-top: 4px solid var(--hl);
       font-size: 14px;
       font-weight: 500;
+      color: #e9e9e9;
     }
-	/* Pay Now Button Container */
-.pay-container {
-  text-align: center;
-  margin-bottom: 40px;
-}
 
-/* Pay Now Button – Theme Matched */
-.pay-container button {
-  padding: 14px 40px;
-  font-size: 16px;
-  font-weight: 600;
-  border: none;
-  border-radius: 25px;
-  cursor: pointer;
-  background: linear-gradient(135deg, #9acd32, #6b8e23); /* theme green */
-  color: #000;
-  transition: all 0.3s ease;
-}
+    /* =========================
+       Accessibility & responsive
+    ========================= */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--pen);
+      outline-offset: 3px;
+    }
 
-/* Hover Effect */
-.pay-container button:hover {
-  color: #fff;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
-}
+    @media (max-width: 700px) {
+      .Links a {
+        padding: 7px 12px;
+        font-size: 15px;
+      }
 
+      .tab1 {
+        margin-top: 56px;
+      }
 
+      caption {
+        font-size: 24px;
+      }
+
+      th,
+      td {
+        padding: 12px 8px;
+        font-size: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 
